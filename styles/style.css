@@ -1,0 +1,177 @@
+/* --- RESET & BASIC STYLES --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #fff; /* Menghindari layar putih polos saat loading */
+}
+
+/* --- PERINTAH WAJIB PORTRAIT --- */
+@media screen and (orientation: landscape) and (max-width: 950px) {
+  body::before {
+    content: "Putar HP kamu ke mode Portrait ya! agar lebih estetik ✨";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+  }
+}
+
+/* --- LOGIN PAGE (Tetap dari kode lama) --- */
+.login_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.login_form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 400px;
+  height: 300px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 300px;
+  height: 40px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  padding-left: 10px;
+}
+
+button[type="submit"] {
+  width: 300px;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  background-color: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- BIRTHDAY PAGE CORE --- */
+.song {
+  visibility: hidden;
+}
+
+.container {
+  height: 100vh;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  visibility: hidden; /* Akan diubah jadi visible oleh GSAP */
+  width: 100vw;
+}
+
+.container > div {
+  left: 0;
+  right: 0;
+  top: 20vh;
+  position: absolute;
+}
+
+/* --- TYPOGRAPHY & TEXT BOX --- */
+.one { font-size: 4.5rem; }
+.two { font-size: 1.2rem; font-weight: lighter; }
+.three { font-size: 3rem; }
+
+.four .text-box {
+  border: 2px solid #ccc;
+  border-radius: 20px;
+  margin: 0 auto;
+  padding: 10px;
+  position: relative;
+  width: 600px;
+}
+
+.text-box p { margin: 0; text-align: left; }
+.text-box span { visibility: hidden; } /* Digunakan untuk animasi typing */
+
+.text-box .fake-btn {
+  background-color: rgb(21, 161, 237);
+  border-radius: 5px;
+  bottom: -50px;
+  right: 5px;
+  position: absolute;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  /* Tambahan: disembunyikan di awal, muncul via GSAP */
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- ANIMATION ELEMENTS --- */
+.five p { font-size: 2rem; position: absolute; left: 0; right: 0; }
+.five .idea-5 { font-size: 4rem; }
+.idea-6 span { font-size: 15rem; }
+
+.six { position: relative; top: 10vh; z-index: 1; }
+.six img { display: inline-block; height: 350px; max-width: 100%; border-radius: 14px; }
+.six .hat { position: absolute; left: 41.5%; top: -35%; width: 60px; rotate: 14deg; }
+
+/* --- WARNA NAVY (Sesuai Permintaan) --- */
+.idea-5 span, .idea-6 span, .wish-hbd span {
+  display: inline-block;
+}
+
+.wish-hbd span {
+  color: #000080 !important; /* Biru Navy */
+}
+
+.wish-hbd { font-size: 3em; margin: 0; text-transform: uppercase; }
+.wish h5 { font-size: 2rem; font-weight: lighter; margin: 10px 0 0; }
+
+/* --- BALON & SVG --- */
+.ballons img { display: inline-block; position: absolute; }
+.ballons img:nth-child(even) { left: -10%; }
+.ballons img:nth-child(odd) { right: -10%; }
+
+.eight svg {
+  left: 0; position: absolute; top: 0;
+  visibility: hidden; width: 25px; z-index: -1;
+}
+
+/* --- MEDIA QUERIES (MOBILE OPTIMIZATION) --- */
+@media screen and (max-width: 500px) {
+  .one { font-size: 2.5rem; }
+  .three { font-size: 2rem; }
+  
+  .four .text-box {
+    width: 90%;
+  }
+
+  .six img {
+    height: 250px;
+  }
+
+  .six .hat {
+    left: 35%;
+    width: 45px;
+  }
+
+  .wish-hbd { font-size: 1.8em; }
+  .wish h5 { font-size: 1rem; }
+  .nine p { font-size: 1.2rem; }
+}
